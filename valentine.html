@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: url("background.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    h1 {
+      color: red;
+      font-size: 48px;
+      text-shadow: 2px 2px white;
+    }
+    .yes-button, .no-button {
+      font-size: 20px;
+      padding: 14px 28px;
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+    }
+    .yes-button {
+      background-color: red;
+      color: white;
+    }
+    .no-button {
+      background-color: white;
+      color: red;
+      border: 2px solid red;
+    }
+    .gif-container {
+      margin-top: 30px;
+    }
+    img {
+      border-radius: 10px;
+    }
+    #loveAnimation {
+      margin-top: 40px;
+      padding: 20px;
+    }
+    .poem {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #fff;
+      background: rgba(0,0,0,0.6); /* semi-transparent background for readability */
+      display: inline-block;
+      text-align: center;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+      white-space: pre-line; /* preserves line breaks */
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be my Valentine? ❤️</h1>
+
+  <div class="gif-container">
+    <img id="valentineGif" 
+         src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dzhqczBkY2pkdzlqeTR2ZmluMmFwYzRlZWtkcHZhZTZybmVtN2E2ciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/bukSBmaT9H8kRon6fD/giphy.gif" 
+         alt="Waiting Valentine GIF" 
+         width="300">
+  </div>
+
+  <div>
+    <button class="yes-button" onclick="handleYesClick()">Yes</button>
+    <button class="no-button" onclick="handleNoClick()">No</button>
+  </div>
+
+  <!-- Container for poem -->
+  <div id="loveAnimation"></div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script>
+    const messages = [
+      "Are you sure",
+      "Really...?",
+      "HA KAY ANO NADIRI KA?!?!!",
+      "SAY YES SAY YES PLEASE I LOVE YOU",
+      "BAHALA KA URUUTRO KITA HINE HANGGAT MAG OO KA"
+    ];
+    let messageIndex = 0;
+
+    function handleNoClick() {
+      const noButton = document.querySelector(".no-button");
+      const yesButton = document.querySelector(".yes-button");
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+      const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+      yesButton.style.fontSize = `${currentSize * 1.5}px`;
+    }
+
+    function handleYesClick() {
+      // Change GIF to the "Yes" celebration one
+      const gif = document.getElementById("valentineGif");
+      gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXY4czZ3NjAyOGNrY2xwMXNmajhscnJsN3Q3bXNhZnluNmF1b3F1NiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif";
+      document.querySelector("h1").textContent = "YIEEE! ❤️ YOU'RE MY VALENTINE AH! I LOVE YOU BIBI!";
+
+      // Hide the buttons
+      document.querySelector(".yes-button").style.display = "none";
+      document.querySelector(".no-button").style.display = "none";
+
+      // Play background music
+      const music = document.getElementById("bgMusic");
+      music.play();
+
+      // Show the poem
+      showPoem();
+    }
+
+    function showPoem() {
+      const poemText = `Kung sumapit ang sandaling
+Mawaglit ang tugatog ng ating pag-ibigan
+Iyon ay dahil sa lumipas na tayo sa mundong ibabaw
+At nakasisiguro akong mapaglilipasan din tayo ng panahon
+Nang bukàs at tanggap ang bawat puso’t kaluluwa
+Ito’y ‘pagkat iduduyan kita sa mga bagay na magbibigay sa’yo ng kaligayahan
+At magbibigay sa’yo ng kumpiyansa sa mga bagay na kaya mo palang gawin kapag hindi ka takot
+Kapag hindi ka napangungunahan ng lungkot
+At kapag hindi ka nag-iisa`;
+
+      const poemEl = document.createElement("div");
+      poemEl.className = "poem";
+      poemEl.innerText = poemText;
+      document.getElementById("loveAnimation").appendChild(poemEl);
+    }
+  </script>
+</body>
+</html>
